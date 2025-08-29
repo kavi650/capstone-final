@@ -3,65 +3,77 @@
 {% block title %}Profile - E-Bank{% endblock %}
 
 {% block content %}
-<div class="fade-in">
-    <h1 class="page-title">
-        <i class="fas fa-user-circle"></i> Your Profile
-    </h1>
+<div>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h1 class="page-title" style="margin-bottom: 0;">
+            <i class="fas fa-user-circle"></i> Your Profile
+        </h1>
+        <a href="{{ url_for('customer_dashboard') }}" class="btn btn-blue btn-right">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
 
-    <a href="{{ url_for('customer_dashboard') }}" class="btn btn-secondary mb-2">
-        <i class="fas fa-arrow-left"></i> Back to Dashboard
-    </a>
-
-    <div class="profile-card">
+    <div class="dashboard-card">
         <h3><i class="fas fa-id-card"></i> Account Information</h3>
         
-        <div class="profile-item">
-            <span class="profile-label">Name:</span>
-            <span class="profile-value">{{ user.name }}</span>
-        </div>
-        
-        <div class="profile-item">
-            <span class="profile-label">Account Number:</span>
-            <span class="profile-value">{{ user.account_number }}</span>
-        </div>
-        
-        <div class="profile-item">
-            <span class="profile-label">Mobile Number:</span>
-            <span class="profile-value">{{ user.mobile }}</span>
-        </div>
-        
-        <div class="profile-item">
-            <span class="profile-label">Address:</span>
-            <span class="profile-value">{{ user.address }}</span>
-        </div>
-        
-        <div class="profile-item">
-            <span class="profile-label">Date of Birth:</span>
-            <span class="profile-value">{{ user.date_of_birth.strftime('%B %d, %Y') }}</span>
-        </div>
-        
-        <div class="profile-item">
-            <span class="profile-label">Aadhar Number:</span>
-            <span class="profile-value">{{ user.aadhar }}</span>
-        </div>
-        
-        <div class="profile-item">
-            <span class="profile-label">Account Balance:</span>
-            <span class="profile-value" style="color: var(--success); font-weight: bold;">
-                ${{ "%.2f"|format(user.account_balance) }}
-            </span>
-        </div>
-        
-        <div class="profile-item">
-            <span class="profile-label">Wallet Balance:</span>
-            <span class="profile-value" style="color: var(--primary-light); font-weight: bold;">
-                ${{ "%.2f"|format(user.wallet_balance) }}
-            </span>
-        </div>
-        
-        <div class="profile-item">
-            <span class="profile-label">Member Since:</span>
-            <span class="profile-value">{{ user.created_at.strftime('%B %Y') }}</span>
+        <div class="profile-grid">
+            <div class="profile-row">
+                <span class="profile-label">Name</span>
+                <span class="profile-separator">:</span>
+                <span class="profile-value">{{ user.name }}</span>
+            </div>
+            
+            <div class="profile-row">
+                <span class="profile-label">Account Number</span>
+                <span class="profile-separator">:</span>
+                <span class="profile-value">{{ user.account_number }}</span>
+            </div>
+            
+            <div class="profile-row">
+                <span class="profile-label">Mobile Number</span>
+                <span class="profile-separator">:</span>
+                <span class="profile-value">{{ user.mobile }}</span>
+            </div>
+            
+            <div class="profile-row">
+                <span class="profile-label">Address</span>
+                <span class="profile-separator">:</span>
+                <span class="profile-value">{{ user.address }}</span>
+            </div>
+            
+            <div class="profile-row">
+                <span class="profile-label">Date of Birth</span>
+                <span class="profile-separator">:</span>
+                <span class="profile-value">{{ user.date_of_birth.strftime('%B %d, %Y') }}</span>
+            </div>
+            
+            <div class="profile-row">
+                <span class="profile-label">Aadhar Number</span>
+                <span class="profile-separator">:</span>
+                <span class="profile-value">{{ user.aadhar }}</span>
+            </div>
+            
+            <div class="profile-row">
+                <span class="profile-label">Account Balance</span>
+                <span class="profile-separator">:</span>
+                <span class="profile-value" style="color: var(--success); font-weight: bold;">
+                    ₹{{ "%.2f"|format(user.account_balance) }}
+                </span>
+            </div>
+            
+            <div class="profile-row">
+                <span class="profile-label">Wallet Balance</span>
+                <span class="profile-separator">:</span>
+                <span class="profile-value" style="color: var(--primary-light); font-weight: bold;">
+                    ₹{{ "%.2f"|format(user.wallet_balance) }}
+                </span>
+            </div>
+            
+            <div class="profile-row">
+                <span class="profile-label">Member Since</span>
+                <span class="profile-separator">:</span>
+                <span class="profile-value">{{ user.created_at.strftime('%B %Y') }}</span>
+            </div>
         </div>
     </div>
 

@@ -3,14 +3,34 @@
 {% block title %}Analytics - E-Bank{% endblock %}
 
 {% block content %}
-<div class="fade-in">
-    <h1 class="page-title">
-        <i class="fas fa-chart-bar"></i> Analytics Dashboard
-    </h1>
+<div>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h1 class="page-title" style="margin-bottom: 0;">
+            <i class="fas fa-chart-bar"></i> Analytics Dashboard
+        </h1>
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-blue btn-right">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
 
-    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary mb-2">
-        <i class="fas fa-arrow-left"></i> Back to Dashboard
-    </a>
+    <div class="stats-grid" style="margin-bottom: 2rem;">
+        <div class="stat-card">
+            <h4>Current Period</h4>
+            <div class="stat-value" id="currentPeriod">Weekly</div>
+        </div>
+        <div class="stat-card">
+            <h4>Total Deposits</h4>
+            <div class="stat-value" id="totalDeposits">₹0.00</div>
+        </div>
+        <div class="stat-card">
+            <h4>Total Withdrawals</h4>
+            <div class="stat-value" id="totalWithdrawals">₹0.00</div>
+        </div>
+        <div class="stat-card">
+            <h4>Total Transfers</h4>
+            <div class="stat-value" id="totalTransfers">₹0.00</div>
+        </div>
+    </div>
 
     <div class="chart-container">
         <h3><i class="fas fa-chart-line"></i> Transaction Analytics</h3>
@@ -32,25 +52,6 @@
         </div>
 
         <div id="loading" class="spinner" style="display: none;"></div>
-    </div>
-
-    <div class="stats-grid">
-        <div class="stat-card">
-            <h4>Current Period</h4>
-            <div class="stat-value" id="currentPeriod">Weekly</div>
-        </div>
-        <div class="stat-card">
-            <h4>Total Deposits</h4>
-            <div class="stat-value" id="totalDeposits">$0.00</div>
-        </div>
-        <div class="stat-card">
-            <h4>Total Withdrawals</h4>
-            <div class="stat-value" id="totalWithdrawals">$0.00</div>
-        </div>
-        <div class="stat-card">
-            <h4>Total Transfers</h4>
-            <div class="stat-value" id="totalTransfers">$0.00</div>
-        </div>
     </div>
 </div>
 
@@ -224,7 +225,7 @@ function createChart(data, period) {
                     beginAtZero: true,
                     ticks: {
                         callback: function(value) {
-                            return '$' + value.toLocaleString();
+                            return '₹' + value.toLocaleString();
                         }
                     }
                 },
@@ -251,9 +252,9 @@ function updateStats(data, period) {
     });
     
     document.getElementById('currentPeriod').textContent = period.charAt(0).toUpperCase() + period.slice(1);
-    document.getElementById('totalDeposits').textContent = '$' + totalDeposits.toLocaleString('en-US', {minimumFractionDigits: 2});
-    document.getElementById('totalWithdrawals').textContent = '$' + totalWithdrawals.toLocaleString('en-US', {minimumFractionDigits: 2});
-    document.getElementById('totalTransfers').textContent = '$' + totalTransfers.toLocaleString('en-US', {minimumFractionDigits: 2});
+    document.getElementById('totalDeposits').textContent = '₹' + totalDeposits.toLocaleString('en-US', {minimumFractionDigits: 2});
+    document.getElementById('totalWithdrawals').textContent = '₹' + totalWithdrawals.toLocaleString('en-US', {minimumFractionDigits: 2});
+    document.getElementById('totalTransfers').textContent = '₹' + totalTransfers.toLocaleString('en-US', {minimumFractionDigits: 2});
 }
 </script>
 {% endblock %}

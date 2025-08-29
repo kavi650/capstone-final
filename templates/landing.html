@@ -4,19 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>E-Bank - Welcome</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/modern-style.css') }}">
+    <style>
+        /* Landing page specific styles */
+        body {
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary-light));
+            min-height: 100vh;
+        }
+    </style>
 </head>
 <body>
     <div class="landing-container">
         <div>
-            <div class="welcome-section fade-in">
+            <div class="welcome-section">
                 <h1><i class="fas fa-university"></i> E-Bank</h1>
                 <p>Your Modern Banking Solution</p>
                 <p>Secure • Fast • Reliable</p>
             </div>
 
-            <div class="login-section slide-up">
+            <div class="login-section">
                 <!-- Admin Login Card -->
                 <div class="login-card">
                     <h3><i class="fas fa-user-shield"></i> Admin Login</h3>

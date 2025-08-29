@@ -4,13 +4,14 @@
 
 {% block content %}
 <div class="fade-in">
-    <h1 class="page-title">
-        <i class="fas fa-search"></i> Search Customer Profiles
-    </h1>
-
-    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary mb-2">
-        <i class="fas fa-arrow-left"></i> Back to Dashboard
-    </a>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h1 class="page-title" style="margin-bottom: 0;">
+            <i class="fas fa-search"></i> Search Customer Profiles
+        </h1>
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-blue btn-right">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
 
     <div class="search-container">
         <h3><i class="fas fa-user-search"></i> Find Customer</h3>
@@ -74,13 +75,13 @@
                 <div class="profile-item">
                     <span class="profile-label">Account Balance:</span>
                     <span class="profile-value balance-amount">
-                        ${{ "%.2f"|format(user.account_balance) }}
+                        ₹{{ "%.2f"|format(user.account_balance) }}
                     </span>
                 </div>
                 <div class="profile-item">
                     <span class="profile-label">Wallet Balance:</span>
                     <span class="profile-value wallet-amount">
-                        ${{ "%.2f"|format(user.wallet_balance) }}
+                        ₹{{ "%.2f"|format(user.wallet_balance) }}
                     </span>
                 </div>
                 <div class="profile-item">
@@ -135,17 +136,7 @@
         <div class="help-card">
             <i class="fas fa-info-circle" style="font-size: 3rem; color: var(--primary-light); margin-bottom: 1rem;"></i>
             <h3>Search Customer Profiles</h3>
-            <p>Enter an 8-digit account number above to view customer details, account information, and transaction history.</p>
-            
-            <div class="search-features">
-                <h4>You can view:</h4>
-                <ul>
-                    <li><i class="fas fa-user"></i> Personal information</li>
-                    <li><i class="fas fa-university"></i> Account details</li>
-                    <li><i class="fas fa-chart-line"></i> Balance information</li>
-                    <li><i class="fas fa-qrcode"></i> Generate payment QR codes</li>
-                </ul>
-            </div>
+            <p>Enter an 8-digit account number above to search for customer details.</p>
         </div>
     </div>
     {% endif %}

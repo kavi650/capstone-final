@@ -3,27 +3,17 @@
 {% block title %}Budgeting Tool - E-Bank{% endblock %}
 
 {% block content %}
-<div class="fade-in">
-    <!-- Welcome Message -->
-    <div class="welcome-message">
-        <h2><i class="fas fa-chart-pie"></i> Welcome to Budgeting Tool, {{ user.name }}!</h2>
-        <p>Track your spending and get personalized financial insights</p>
-    </div>
-
-    <a href="{{ url_for('customer_dashboard') }}" class="btn btn-secondary mb-2">
-        <i class="fas fa-arrow-left"></i> Back to Dashboard
-    </a>
-
-    <!-- Balance Overview -->
-    <div class="balance-section">
-        <div class="balance-card">
-            <h3><i class="fas fa-university"></i> Account Balance</h3>
-            <div class="amount">${{ "%.2f"|format(user.account_balance) }}</div>
+<div>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <!-- Welcome Message -->
+        <div class="welcome-message" style="margin-bottom: 0;">
+            <h2><i class="fas fa-chart-pie"></i> Welcome to Budgeting Tool, {{ user.name }}!</h2>
+            <p>Track your spending and get personalized financial insights</p>
         </div>
-        <div class="balance-card">
-            <h3><i class="fas fa-wallet"></i> Wallet Balance</h3>
-            <div class="amount">${{ "%.2f"|format(user.wallet_balance) }}</div>
-        </div>
+        
+        <a href="{{ url_for('customer_dashboard') }}" class="btn btn-blue btn-right">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
     </div>
 
     <!-- Budget Chart -->
@@ -58,25 +48,25 @@
         <div class="stat-card">
             <h4><i class="fas fa-arrow-down" style="color: #28a745;"></i> Deposits</h4>
             <div class="stat-value" style="color: #28a745;">
-                ${{ "%.2f"|format(chart_data.deposits) }}
+                ₹{{ "%.2f"|format(chart_data.deposits) }}
             </div>
         </div>
         <div class="stat-card">
             <h4><i class="fas fa-arrow-up" style="color: #dc3545;"></i> Withdrawals</h4>
             <div class="stat-value" style="color: #dc3545;">
-                ${{ "%.2f"|format(chart_data.withdrawals) }}
+                ₹{{ "%.2f"|format(chart_data.withdrawals) }}
             </div>
         </div>
         <div class="stat-card">
             <h4><i class="fas fa-exchange-alt" style="color: #ffc107;"></i> Transfers</h4>
             <div class="stat-value" style="color: #ffc107;">
-                ${{ "%.2f"|format(chart_data.transfers) }}
+                ₹{{ "%.2f"|format(chart_data.transfers) }}
             </div>
         </div>
         <div class="stat-card">
             <h4><i class="fas fa-piggy-bank" style="color: var(--primary-light);"></i> Current Balance</h4>
             <div class="stat-value" style="color: var(--primary-light);">
-                ${{ "%.2f"|format(chart_data.account_balance) }}
+                ₹{{ "%.2f"|format(chart_data.account_balance) }}
             </div>
         </div>
     </div>
@@ -210,7 +200,7 @@ function createBudgetChart() {
         data: {
             labels: ['Deposits', 'Withdrawals', 'Transfers', 'Account Balance'],
             datasets: [{
-                label: 'Amount ($)',
+                label: 'Amount (₹)',
                 data: [
                     chartData.deposits,
                     chartData.withdrawals,
@@ -255,7 +245,7 @@ function createBudgetChart() {
                     beginAtZero: true,
                     ticks: {
                         callback: function(value) {
-                            return '$' + value.toLocaleString();
+                            return '₹' + value.toLocaleString();
                         }
                     },
                     grid: {

@@ -3,10 +3,15 @@
 {% block title %}Generate QR Code - E-Bank{% endblock %}
 
 {% block content %}
-<div class="fade-in">
-    <div class="page-header">
-        <h2><i class="fas fa-qrcode"></i> Generate Payment QR Code</h2>
-        <p>Create QR codes for others to scan and pay you</p>
+<div>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <div class="page-header">
+            <h2><i class="fas fa-qrcode"></i> Generate Payment QR Code</h2>
+            <p>Create QR codes for others to scan and pay you</p>
+        </div>
+        <a href="{{ url_for('customer_dashboard') }}" class="btn btn-blue btn-right">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
     </div>
 
     <!-- QR Generator Form -->
@@ -16,7 +21,7 @@
             
             <form id="qrForm">
                 <div class="form-group">
-                    <label for="amount">Request Amount ($):</label>
+                    <label for="amount">Request Amount (₹):</label>
                     <input type="number" 
                            id="amount" 
                            name="amount" 
@@ -54,7 +59,7 @@
         
         <div class="qr-details">
             <p><strong>Account Number:</strong> {{ user.account_number }}</p>
-            <p><strong>Amount:</strong> $<span id="display-amount">0.00</span></p>
+            <p><strong>Amount:</strong> ₹<span id="display-amount">0.00</span></p>
             <p><strong>Description:</strong> <span id="display-description">Payment Request</span></p>
             <p><strong>QR Data:</strong> <code id="qr-data-text">{{ user.account_number }}:0:Payment Request</code></p>
         </div>
@@ -71,32 +76,8 @@
             </button>
         </div>
         
-        <!-- Navigation Actions -->
-        <div class="navigation-actions">
-            <a href="{{ url_for('customer_dashboard') }}" class="btn btn-primary btn-home">
-                <i class="fas fa-home"></i> Back to Home
-            </a>
-            <a href="{{ url_for('scan_and_pay') }}" class="btn btn-outline">
-                <i class="fas fa-qrcode"></i> Scan & Pay
-            </a>
-        </div>
     </div>
 
-    <!-- Sample QR Codes -->
-    <div class="samples-section">
-        <h3><i class="fas fa-lightbulb"></i> Quick Actions</h3>
-        <div class="sample-buttons">
-            <button onclick="generateSampleQR('10', 'Coffee Payment')" class="btn btn-outline">
-                <i class="fas fa-coffee"></i> $10 Coffee
-            </button>
-            <button onclick="generateSampleQR('25', 'Lunch Payment')" class="btn btn-outline">
-                <i class="fas fa-utensils"></i> $25 Lunch
-            </button>
-            <button onclick="generateSampleQR('50', 'Service Payment')" class="btn btn-outline">
-                <i class="fas fa-cogs"></i> $50 Service
-            </button>
-        </div>
-    </div>
 </div>
 
 <style>
@@ -109,7 +90,7 @@
 }
 
 .generator-container h3 {
-    color: var(--primary);
+    color: var(--primary-dark);
     text-align: center;
     margin-bottom: 2rem;
 }
@@ -147,11 +128,6 @@
     flex-wrap: wrap;
 }
 
-.samples-section h3 {
-    color: var(--primary);
-    text-align: center;
-    margin-bottom: 2rem;
-}
 
 .sample-buttons {
     display: flex;
@@ -160,17 +136,6 @@
     flex-wrap: wrap;
 }
 
-.btn-outline {
-    background: transparent;
-    border: 2px solid var(--primary);
-    color: var(--primary);
-    transition: all 0.3s ease;
-}
-
-.btn-outline:hover {
-    background: var(--primary);
-    color: white;
-}
 
 .navigation-actions {
     display: flex;
@@ -182,27 +147,13 @@
     border-top: 2px solid #e9ecef;
 }
 
-.btn-home {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
-    border: none !important;
-    color: white !important;
-    font-weight: 600;
-    padding: 0.75rem 2rem;
-    transform: scale(1.05);
-    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
-}
-
-.btn-home:hover {
-    transform: scale(1.1);
-    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
-}
 
 @media (max-width: 768px) {
-    .qr-actions, .sample-buttons, .navigation-actions {
+    .qr-actions {
         flex-direction: column;
     }
     
-    .qr-actions .btn, .sample-buttons .btn, .navigation-actions .btn {
+    .qr-actions .btn {
         margin-bottom: 0.5rem;
     }
 }
@@ -326,7 +277,7 @@ function printQR() {
                 <div class="qr-print">
                     <h2>E-Bank Payment QR Code</h2>
                     <p>Account: {{ user.account_number }}</p>
-                    <p>Amount: $${document.getElementById('display-amount').textContent}</p>
+                    <p>Amount: ₹${document.getElementById('display-amount').textContent}</p>
                     <p>Description: ${document.getElementById('display-description').textContent}</p>
                     ${document.getElementById('qrcode').innerHTML}
                 </div>

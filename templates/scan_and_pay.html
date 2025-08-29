@@ -3,17 +3,22 @@
 {% block title %}Scan & Pay - E-Bank{% endblock %}
 
 {% block content %}
-<div class="fade-in">
-    <div class="page-header">
-        <h2><i class="fas fa-qrcode"></i> Scan & Pay</h2>
-        <p>Scan QR codes to make instant payments from your wallet</p>
+<div>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <div class="page-header">
+            <h2><i class="fas fa-qrcode"></i> Scan & Pay</h2>
+            <p>Scan QR codes to make instant payments from your wallet</p>
+        </div>
+        <a href="{{ url_for('customer_dashboard') }}" class="btn btn-blue btn-right">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
     </div>
 
     <!-- Wallet Balance Display -->
     <div class="wallet-balance">
         <div class="balance-card">
             <h3><i class="fas fa-wallet"></i> Available Wallet Balance</h3>
-            <div class="amount">${{ "%.2f"|format(user.wallet_balance) }}</div>
+            <div class="amount">₹{{ "%.2f"|format(user.wallet_balance) }}</div>
             <p>Available for QR Payments</p>
         </div>
     </div>
@@ -51,7 +56,7 @@
                         </div>
                         
                         <div class="input-container">
-                            <label for="amount">Amount ($):</label>
+                            <label for="amount">Amount (₹):</label>
                             <input type="number" 
                                    id="amount" 
                                    name="amount" 
@@ -95,12 +100,6 @@
                         </a>
                     </div>
                     
-                    <!-- Navigation Actions -->
-                    <div class="navigation-actions">
-                        <a href="{{ url_for('customer_dashboard') }}" class="btn btn-primary btn-home">
-                            <i class="fas fa-home"></i> Back to Dashboard
-                        </a>
-                    </div>
                 </form>
             </div>
         </div>
@@ -111,7 +110,7 @@
         <h3><i class="fas fa-info-circle"></i> Payment Preview</h3>
         <div class="preview-details">
             <p><strong>To Account:</strong> <span id="preview-account"></span></p>
-            <p><strong>Amount:</strong> $<span id="preview-amount"></span></p>
+            <p><strong>Amount:</strong> ₹<span id="preview-amount"></span></p>
             <p><strong>Description:</strong> <span id="preview-description"></span></p>
         </div>
     </div>
@@ -123,12 +122,12 @@
 }
 
 .balance-card {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary-light));
     color: white;
     padding: 2rem;
     border-radius: 15px;
     text-align: center;
-    box-shadow: 0 8px 32px rgba(102, 126, 234, 0.3);
+    box-shadow: var(--shadow-hover);
 }
 
 .balance-card .amount {
@@ -146,7 +145,7 @@
 
 .scanner-container h3 {
     text-align: center;
-    color: var(--primary);
+    color: var(--primary-dark);
     margin-bottom: 2rem;
 }
 
@@ -156,13 +155,13 @@
 }
 
 .manual-input h4 {
-    color: var(--primary);
+    color: var(--primary-dark);
     margin-bottom: 1rem;
 }
 
 .payment-preview {
     background: #f8f9fa;
-    border: 2px solid var(--primary);
+    border: 2px solid var(--primary-dark);
     border-radius: 10px;
     padding: 1.5rem;
     margin-top: 2rem;
@@ -195,7 +194,7 @@
 }
 
 #reader {
-    border: 2px dashed var(--primary);
+    border: 2px dashed var(--primary-dark);
     border-radius: 10px;
     min-height: 300px;
     display: flex;
@@ -219,13 +218,13 @@
 }
 
 .input-container:focus-within {
-    border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    border-color: var(--primary-dark);
+    box-shadow: 0 0 0 3px rgba(0,83,186,0.1);
 }
 
 .input-container label {
     font-weight: 600;
-    color: var(--primary);
+    color: var(--primary-dark);
     margin-bottom: 0.5rem;
     display: block;
 }
@@ -242,7 +241,7 @@
 
 .input-container input:focus {
     outline: none;
-    box-shadow: 0 2px 8px rgba(102, 126, 234, 0.2);
+    box-shadow: 0 2px 8px rgba(0,83,186,0.2);
 }
 
 .input-container small {
@@ -253,7 +252,7 @@
 }
 
 .pin-section {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary-light));
     padding: 1.5rem;
     border-radius: 10px;
     margin: 2rem 0;
@@ -292,13 +291,13 @@
 }
 
 .btn-home {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary-light)) !important;
     border: none !important;
     color: white !important;
     font-weight: 600;
     padding: 0.75rem 2rem;
     transform: scale(1.05);
-    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    box-shadow: var(--shadow-hover);
     text-decoration: none;
     border-radius: 8px;
     transition: all 0.3s ease;
@@ -306,7 +305,7 @@
 
 .btn-home:hover {
     transform: scale(1.1);
-    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+    box-shadow: var(--shadow-hover);
     color: white !important;
     text-decoration: none;
 }
@@ -518,7 +517,7 @@ document.addEventListener('DOMContentLoaded', function() {
         const finalAccount = toAccount || qrData.split(':')[0];
         
         if (finalAmount && finalAccount) {
-            if (!confirm(`Confirm payment of $${finalAmount} to account ${finalAccount}?`)) {
+            if (!confirm(`Confirm payment of ₹${finalAmount} to account ${finalAccount}?`)) {
                 e.preventDefault();
                 return;
             }

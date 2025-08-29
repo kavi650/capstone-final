@@ -4,13 +4,14 @@
 
 {% block content %}
 <div class="fade-in">
-    <h1 class="page-title">
-        <i class="fas fa-users"></i> Users Management
-    </h1>
-
-    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary mb-2">
-        <i class="fas fa-arrow-left"></i> Back to Dashboard
-    </a>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h1 class="page-title" style="margin-bottom: 0;">
+            <i class="fas fa-users"></i> Users Management
+        </h1>
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-blue btn-right">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
 
     <!-- Summary Statistics -->
     <div class="stats-grid">
@@ -20,11 +21,11 @@
         </div>
         <div class="stat-card">
             <h4>Total Bank Balance</h4>
-            <div class="stat-value">${{ "%.2f"|format(total_bank_balance) }}</div>
+            <div class="stat-value">₹{{ "%.2f"|format(total_bank_balance) }}</div>
         </div>
         <div class="stat-card">
             <h4>Total Wallet Balance</h4>
-            <div class="stat-value">${{ "%.2f"|format(total_wallet_balance) }}</div>
+            <div class="stat-value">₹{{ "%.2f"|format(total_wallet_balance) }}</div>
         </div>
     </div>
 
@@ -84,10 +85,10 @@
                         <td>{{ user.mobile }}</td>
                         <td class="address-cell">{{ user.address[:30] }}{% if user.address|length > 30 %}...{% endif %}</td>
                         <td class="balance-cell">
-                            <span class="balance-amount">${{ "%.2f"|format(user.account_balance) }}</span>
+                            <span class="balance-amount">₹{{ "%.2f"|format(user.account_balance) }}</span>
                         </td>
                         <td class="balance-cell">
-                            <span class="wallet-amount">${{ "%.2f"|format(user.wallet_balance) }}</span>
+                            <span class="wallet-amount">₹{{ "%.2f"|format(user.wallet_balance) }}</span>
                         </td>
                         <td>{{ user.date_of_birth.strftime('%Y-%m-%d') }}</td>
                         <td>
@@ -330,11 +331,11 @@ function viewProfile(accountNumber, name, mobile, address, dob, aadhar, accountB
         </div>
         <div class="profile-modal-item">
             <span class="profile-label"><strong>Account Balance:</strong></span>
-            <span class="profile-value" style="color: var(--success); font-weight: bold;">$${accountBalance.toFixed(2)}</span>
+            <span class="profile-value" style="color: var(--success); font-weight: bold;">₹${accountBalance.toFixed(2)}</span>
         </div>
         <div class="profile-modal-item">
             <span class="profile-label"><strong>Wallet Balance:</strong></span>
-            <span class="profile-value" style="color: var(--primary-light); font-weight: bold;">$${walletBalance.toFixed(2)}</span>
+            <span class="profile-value" style="color: var(--primary-light); font-weight: bold;">₹${walletBalance.toFixed(2)}</span>
         </div>
     `;
     
@@ -342,12 +343,87 @@ function viewProfile(accountNumber, name, mobile, address, dob, aadhar, accountB
 }
 
 function editUser(accountNumber) {
-    // For demo purposes, show alert
-    alert(`Edit functionality for account ${accountNumber} would be implemented here. This could redirect to an edit form.`);
+    // Create edit modal
+    const modal = document.createElement('div');
+    modal.className = 'modal';
+    modal.id = 'editModal';
+    
+    modal.innerHTML = `
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-edit"></i> Edit Customer</h3>
+                <button class="modal-close" onclick="closeEditModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="editForm" onsubmit="saveUserEdit(event, '${accountNumber}')">
+                    <div class="form-group">
+                        <label>Account Number</label>
+                        <input type="text" value="${accountNumber}" class="form-control" disabled>
+                    </div>
+                    <div class="form-group">
+                        <label>New PIN (4 digits)</label>
+                        <input type="password" name="new_pin" class="form-control" pattern="[0-9]{4}" maxlength="4" placeholder="Enter new 4-digit PIN">
+                    </div>
+                    <div class="form-group">
+                        <label>Account Balance Adjustment</label>
+                        <input type="number" name="balance_adjustment" class="form-control" step="0.01" placeholder="Enter amount to add/subtract">
+                        <small>Use negative values to subtract from balance</small>
+                    </div>
+                    <div class="form-group">
+                        <label>Wallet Balance Adjustment</label>
+                        <input type="number" name="wallet_adjustment" class="form-control" step="0.01" placeholder="Enter amount to add/subtract">
+                        <small>Use negative values to subtract from wallet</small>
+                    </div>
+                    <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                        <button type="button" class="btn btn-secondary" onclick="closeEditModal()">Cancel</button>
+                        <button type="submit" class="btn">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    `;
+    
+    document.body.appendChild(modal);
+    modal.style.display = 'flex';
 }
 
 function closeModal() {
     document.getElementById('profileModal').style.display = 'none';
+}
+
+function closeEditModal() {
+    const editModal = document.getElementById('editModal');
+    if (editModal) {
+        editModal.remove();
+    }
+}
+
+function saveUserEdit(event, accountNumber) {
+    event.preventDefault();
+    
+    const formData = new FormData(event.target);
+    const newPin = formData.get('new_pin');
+    const balanceAdjustment = formData.get('balance_adjustment');
+    const walletAdjustment = formData.get('wallet_adjustment');
+    
+    // Show loading
+    const submitBtn = event.target.querySelector('button[type="submit"]');
+    const originalText = submitBtn.innerHTML;
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+    submitBtn.disabled = true;
+    
+    // Simulate API call (you would implement actual backend endpoint)
+    setTimeout(() => {
+        alert('User update functionality would be implemented here.\n\nChanges requested:\n' +
+              (newPin ? `- New PIN: ${newPin}\n` : '') +
+              (balanceAdjustment ? `- Balance Adjustment: ₹${balanceAdjustment}\n` : '') +
+              (walletAdjustment ? `- Wallet Adjustment: ₹${walletAdjustment}\n` : '') +
+              '\nThese changes would be saved to the database.');
+        
+        closeEditModal();
+        // You would typically reload the page or update the table here
+        // window.location.reload();
+    }, 1000);
 }
 
 // Close modal when clicking outside

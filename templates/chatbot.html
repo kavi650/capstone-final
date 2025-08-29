@@ -3,24 +3,25 @@
 {% block title %}Chatbot - E-Bank{% endblock %}
 
 {% block content %}
-<div class="fade-in">
-    <h1 class="page-title">
-        <i class="fas fa-robot"></i> E-Bank Assistant
-    </h1>
+<div>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h1 class="page-title" style="margin-bottom: 0;">
+            <i class="fas fa-user-tie"></i> Bank Assistant
+        </h1>
+        <a href="{{ url_for('customer_dashboard') }}" class="btn btn-blue btn-right">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
 
-    <a href="{{ url_for('customer_dashboard') }}" class="btn btn-secondary mb-2">
-        <i class="fas fa-arrow-left"></i> Back to Dashboard
-    </a>
-
-    <div class="chatbot-container">
+    <div class="dashboard-card">
         <div class="chat-header">
-            <h3><i class="fas fa-comments"></i> Chat with our AI Assistant</h3>
-            <p>Ask me about your account balance, transaction history, or any banking queries!</p>
+            <h3><i class="fas fa-comments"></i> Chat with Bank Assistant</h3>
+            <p>Ask me about your account balance, transaction history, budgeting tips, or any banking queries!</p>
         </div>
 
         {% if response %}
         <div class="chat-message">
-            <strong>🤖 E-Bank Assistant:</strong><br>
+            <strong>💼 Bank Assistant:</strong><br>
             <pre style="white-space: pre-wrap; font-family: inherit;">{{ response }}</pre>
         </div>
         {% endif %}
@@ -36,24 +37,49 @@
         <div class="quick-questions">
             <h4>Quick Questions:</h4>
             <div class="question-buttons">
-                <button class="btn btn-secondary" onclick="askQuestion('What is my account balance?')">
-                    Account Balance
+                <button class="btn btn-secondary question-btn" data-question="What is my account balance?" data-answer="Your current account balance is ₹{{ user.account_balance|round(2) }}. Your wallet balance is ₹{{ user.wallet_balance|round(2) }}." onclick="showAnswer(this)">
+                    <i class="fas fa-wallet"></i> Account Balance
                 </button>
-                <button class="btn btn-secondary" onclick="askQuestion('What is my account number?')">
-                    Account Number
+                <button class="btn btn-secondary question-btn" data-question="What is my account number?" data-answer="Your account number is {{ user.account_number }}. Please keep this confidential and share only when necessary." onclick="showAnswer(this)">
+                    <i class="fas fa-credit-card"></i> Account Number
                 </button>
-                <button class="btn btn-secondary" onclick="askQuestion('Show my transaction history')">
-                    Transaction History
+                <button class="btn btn-secondary question-btn" data-question="Show my transaction history" data-answer="To view your complete transaction history, please visit the Transaction History page from your dashboard. There you can see all your deposits, withdrawals, and transfers." onclick="showAnswer(this)">
+                    <i class="fas fa-history"></i> Transaction History
                 </button>
-                <button class="btn btn-secondary" onclick="askQuestion('What is my mobile number?')">
-                    Contact Info
+                <button class="btn btn-secondary question-btn hidden-question" data-question="What is my mobile number?" data-answer="Your registered mobile number is {{ user.mobile }}. Contact our support if you need to update this information." onclick="showAnswer(this)">
+                    <i class="fas fa-phone"></i> Contact Info
                 </button>
-                <button class="btn btn-secondary" onclick="askQuestion('What is my address?')">
-                    Address
+                <button class="btn btn-secondary question-btn hidden-question" data-question="What is my address?" data-answer="Your registered address is: {{ user.address }}. Please update this if you have moved recently." onclick="showAnswer(this)">
+                    <i class="fas fa-map-marker-alt"></i> Address
                 </button>
-                <button class="btn btn-secondary" onclick="askQuestion('When is my date of birth?')">
-                    Date of Birth
+                <button class="btn btn-secondary question-btn hidden-question" data-question="When is my date of birth?" data-answer="Your date of birth on file is {{ user.date_of_birth.strftime('%B %d, %Y') }}. This information is used for account security." onclick="showAnswer(this)">
+                    <i class="fas fa-birthday-cake"></i> Date of Birth
                 </button>
+                <button class="btn btn-secondary question-btn hidden-question" data-question="Give me budgeting tips" data-answer="Here are some budgeting tips: 1) Track your expenses regularly 2) Set aside 20% for savings 3) Create an emergency fund 4) Use the 50/30/20 rule (needs/wants/savings) 5) Review and adjust monthly." onclick="showAnswer(this)">
+                    <i class="fas fa-chart-pie"></i> Budgeting Tips
+                </button>
+                <button class="btn btn-secondary question-btn hidden-question" data-question="How can I save money?" data-answer="Smart saving strategies: 1) Automate your savings 2) Cut unnecessary subscriptions 3) Cook at home more often 4) Use cashback and rewards 5) Set specific savings goals 6) Compare prices before big purchases." onclick="showAnswer(this)">
+                    <i class="fas fa-piggy-bank"></i> Savings Tips
+                </button>
+                <button class="btn btn-secondary question-btn hidden-question" data-question="Analyze my spending" data-answer="Based on your recent activity, consider using our Budgeting Tool for detailed spending analysis. You can track patterns, set limits, and get personalized recommendations." onclick="showAnswer(this)">
+                    <i class="fas fa-chart-line"></i> Spending Analysis
+                </button>
+            </div>
+            <div class="show-more-container" style="text-align: center; margin-top: 1rem;">
+                <button class="btn btn-outline" id="showMoreBtn" onclick="toggleQuestions()">
+                    <i class="fas fa-chevron-down"></i> Show More Questions
+                </button>
+            </div>
+        </div>
+
+        <!-- Answer Display Area -->
+        <div id="answer-display" class="answer-section" style="display: none;">
+            <div class="answer-content">
+                <div class="answer-header">
+                    <strong>💼 Bank Assistant:</strong>
+                    <button class="close-answer" onclick="closeAnswer()">×</button>
+                </div>
+                <div id="answer-text"></div>
             </div>
         </div>
     </div>
@@ -78,17 +104,18 @@
 }
 
 .chat-message {
-    background: linear-gradient(135deg, var(--primary-light), var(--primary-dark));
-    color: white;
+    background: var(--light-gray);
+    color: var(--text-dark);
     padding: 1.5rem;
     border-radius: 15px;
     margin: 1rem 0;
-    box-shadow: 0 4px 15px rgba(0,173,219,0.3);
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--primary-light);
 }
 
 .chat-message pre {
     margin: 0;
-    color: white;
+    color: var(--text-dark);
 }
 
 .chat-input {
@@ -139,6 +166,81 @@
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(0,0,0,0.2);
 }
+
+.hidden-question {
+    display: none;
+}
+
+.question-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    justify-content: flex-start;
+}
+
+.answer-section {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: linear-gradient(135deg, #e3f2fd, #f8f9fa);
+    border-radius: 15px;
+    border: 1px solid var(--primary-light);
+}
+
+.answer-content {
+    position: relative;
+}
+
+.answer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #ddd;
+}
+
+.close-answer {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #666;
+    padding: 0.25rem;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.close-answer:hover {
+    background: rgba(0,0,0,0.1);
+    color: var(--danger);
+}
+
+#answer-text {
+    color: var(--text-dark);
+    line-height: 1.6;
+    font-size: 1rem;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--primary-light);
+    color: var(--primary-dark);
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+}
+
+.btn-outline:hover {
+    background: var(--primary-light);
+    color: white;
+}
+
+.question-btn.active {
+    background: var(--primary-light) !important;
+    color: white !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,173,219,0.3);
+}
 </style>
 
 <script>
@@ -158,5 +260,48 @@ document.querySelector('input[name="query"]').addEventListener('keypress', funct
         e.target.form.submit();
     }
 });
+
+// Toggle show/hide additional questions
+function toggleQuestions() {
+    const hiddenQuestions = document.querySelectorAll('.hidden-question');
+    const showMoreBtn = document.getElementById('showMoreBtn');
+    const isHidden = hiddenQuestions[0].style.display === 'none' || hiddenQuestions[0].style.display === '';
+    
+    hiddenQuestions.forEach(question => {
+        question.style.display = isHidden ? 'flex' : 'none';
+    });
+    
+    if (isHidden) {
+        showMoreBtn.innerHTML = '<i class="fas fa-chevron-up"></i> Show Less Questions';
+    } else {
+        showMoreBtn.innerHTML = '<i class="fas fa-chevron-down"></i> Show More Questions';
+    }
+}
+
+// Show answer for clicked question
+function showAnswer(button) {
+    const answer = button.getAttribute('data-answer');
+    const answerDisplay = document.getElementById('answer-display');
+    const answerText = document.getElementById('answer-text');
+    
+    answerText.innerHTML = answer;
+    answerDisplay.style.display = 'block';
+    
+    // Scroll to answer
+    answerDisplay.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    
+    // Add highlighting effect to the clicked button
+    document.querySelectorAll('.question-btn').forEach(btn => btn.classList.remove('active'));
+    button.classList.add('active');
+}
+
+// Close answer display
+function closeAnswer() {
+    const answerDisplay = document.getElementById('answer-display');
+    answerDisplay.style.display = 'none';
+    
+    // Remove active class from all buttons
+    document.querySelectorAll('.question-btn').forEach(btn => btn.classList.remove('active'));
+}
 </script>
 {% endblock %}

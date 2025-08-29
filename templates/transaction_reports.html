@@ -3,16 +3,17 @@
 {% block title %}Transaction Reports - E-Bank{% endblock %}
 
 {% block content %}
-<div class="fade-in">
-    <h1 class="page-title">
-        <i class="fas fa-file-alt"></i> Transaction Reports
-    </h1>
+<div>
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+        <h1 class="page-title" style="margin-bottom: 0;">
+            <i class="fas fa-file-alt"></i> Transaction Reports
+        </h1>
+        <a href="{{ url_for('admin_dashboard') }}" class="btn btn-blue btn-right">
+            <i class="fas fa-arrow-left"></i> Back to Dashboard
+        </a>
+    </div>
 
-    <a href="{{ url_for('admin_dashboard') }}" class="btn btn-secondary mb-2">
-        <i class="fas fa-arrow-left"></i> Back to Dashboard
-    </a>
-
-    <div class="search-container">
+    <div class="table-container">
         <h3><i class="fas fa-filter"></i> Generate Report</h3>
         <form method="POST">
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
@@ -76,9 +77,9 @@
                             {{ transaction.transaction_type.title() }}
                         </span>
                     </td>
-                    <td>${{ "%.2f"|format(transaction.amount) }}</td>
+                    <td>₹{{ "%.2f"|format(transaction.amount) }}</td>
                     <td>{{ transaction.details or '-' }}</td>
-                    <td>${{ "%.2f"|format(transaction.balance_after) }}</td>
+                    <td>₹{{ "%.2f"|format(transaction.balance_after) }}</td>
                 </tr>
                 {% endfor %}
             </tbody>

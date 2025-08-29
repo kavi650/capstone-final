@@ -1,4 +1,4 @@
-/ E-Bank Main JavaScript Functions
+// E-Bank Main JavaScript Functions
 
 // QR Scanner functionality
 function openQRScanner() {
@@ -30,7 +30,7 @@ function openQRScanner() {
                             <input type="text" name="recipient" class="form-control" pattern="[0-9]{8}" required>
                         </div>
                         <div class="form-group">
-                            <label>Amount ($)</label>
+                            <label>Amount (₹)</label>
                             <input type="number" name="amount" class="form-control" min="0.01" step="0.01" required>
                         </div>
                         <div class="form-group">
@@ -396,9 +396,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
 // Utility functions
 function formatCurrency(amount) {
-    return new Intl.NumberFormat('en-US', {
+    return new Intl.NumberFormat('en-IN', {
         style: 'currency',
-        currency: 'USD'
+        currency: 'INR'
     }).format(amount);
 }
 
