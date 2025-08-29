@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard - E-Bank{% endblock %}
+
+{% block content %}
+<div class="fade-in">
+    <h1 class="page-title">
+        <i class="fas fa-tachometer-alt"></i> Admin Dashboard
+    </h1>
+
+    <!-- Statistics Cards -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h4>Total Customers</h4>
+            <div class="stat-value">{{ total_customers }}</div>
+        </div>
+        <div class="stat-card">
+            <h4>Total Bank Balance</h4>
+            <div class="stat-value">${{ "%.2f"|format(total_bank_balance) }}</div>
+        </div>
+        <div class="stat-card">
+            <h4>Total Wallet Balance</h4>
+            <div class="stat-value">${{ "%.2f"|format(total_wallet_balance) }}</div>
+        </div>
+    </div>
+
+    <!-- Navigation Menu -->
+    <div class="nav-menu">
+        <a href="{{ url_for('create_account') }}" class="nav-btn">
+            <i class="fas fa-user-plus"></i> Create Account
+        </a>
+        <a href="{{ url_for('analytics') }}" class="nav-btn">
+            <i class="fas fa-chart-bar"></i> Analytics
+        </a>
+        <a href="{{ url_for('transaction_reports') }}" class="nav-btn">
+            <i class="fas fa-file-alt"></i> Transaction Reports
+        </a>
+        <a href="{{ url_for('search_profiles') }}" class="nav-btn">
+            <i class="fas fa-search"></i> Search Profiles
+        </a>
+        <a href="{{ url_for('users_management') }}" class="nav-btn">
+            <i class="fas fa-users"></i> Users Management
+        </a>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="dashboard-card">
+        <h3><i class="fas fa-clock"></i> Recent Activity</h3>
+        <p>Welcome to the E-Bank Admin Dashboard. Use the navigation menu above to manage customer accounts, view analytics, and generate reports.</p>
+        
+        <div class="activity-tips">
+            <h4>Quick Actions:</h4>
+            <ul>
+                <li>Create new customer accounts</li>
+                <li>Monitor transaction patterns</li>
+                <li>Generate detailed reports</li>
+                <li>Manage user accounts</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<style>
+.activity-tips {
+    margin-top: 1.5rem;
+    padding: 1rem;
+    background: var(--gray);
+    border-radius: 8px;
+}
+
+.activity-tips h4 {
+    color: var(--primary-dark);
+    margin-bottom: 0.5rem;
+}
+
+.activity-tips ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.activity-tips li {
+    padding: 0.25rem 0;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.activity-tips li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--primary-light);
+    font-weight: bold;
+}
+</style>
+{% endblock %}

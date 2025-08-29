@@ -1,0 +1,227 @@
+{% extends "base.html" %}
+
+{% block title %}Customer Dashboard - E-Bank{% endblock %}
+
+{% block content %}
+<div class="fade-in">
+    <!-- Welcome Message -->
+    <div class="welcome-message">
+        <h2><i class="fas fa-hand-sparkles"></i> Welcome, {{ user.name }}!</h2>
+        <p>Manage your finances with ease</p>
+    </div>
+
+    <!-- Balance Section -->
+    <div class="balance-section">
+        <div class="balance-card">
+            <h3><i class="fas fa-university"></i> Account Balance</h3>
+            <div class="amount">${{ "%.2f"|format(user.account_balance) }}</div>
+            <p>Main Account</p>
+        </div>
+        <div class="balance-card">
+            <h3><i class="fas fa-wallet"></i> Wallet Balance</h3>
+            <div class="amount">${{ "%.2f"|format(user.wallet_balance) }}</div>
+            <p>Available for QR Payments</p>
+        </div>
+    </div>
+
+    <!-- Main Menu -->
+    <div class="nav-menu">
+        <a href="{{ url_for('operations') }}" class="nav-btn">
+            <i class="fas fa-exchange-alt"></i> Operations
+        </a>
+        <a href="{{ url_for('profile') }}" class="nav-btn">
+            <i class="fas fa-user-circle"></i> Profile
+        </a>
+        <a href="{{ url_for('history') }}" class="nav-btn">
+            <i class="fas fa-history"></i> History
+        </a>
+        <a href="{{ url_for('chatbot') }}" class="nav-btn">
+            <i class="fas fa-robot"></i> Chatbot
+        </a>
+        <a href="{{ url_for('budgeting') }}" class="nav-btn">
+            <i class="fas fa-chart-pie"></i> Budgeting Tool
+        </a>
+        <a href="{{ url_for('scan_and_pay') }}" class="nav-btn scan-pay-btn">
+            <i class="fas fa-qrcode"></i> Scan & Pay
+        </a>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="dashboard-grid">
+        <div class="dashboard-card">
+            <h3><i class="fas fa-bolt"></i> Quick Actions</h3>
+            <div class="quick-actions">
+                <a href="{{ url_for('operations') }}" class="btn btn-success">
+                    <i class="fas fa-plus"></i> Deposit
+                </a>
+                <a href="{{ url_for('operations') }}" class="btn" style="background: #ffc107;">
+                    <i class="fas fa-arrow-up"></i> Withdraw
+                </a>
+                <a href="{{ url_for('operations') }}" class="btn">
+                    <i class="fas fa-paper-plane"></i> Transfer
+                </a>
+            </div>
+        </div>
+
+        <div class="dashboard-card">
+            <h3><i class="fas fa-info-circle"></i> Account Info</h3>
+            <div class="account-info">
+                <p><strong>Account Number:</strong> {{ user.account_number }}</p>
+                <p><strong>Mobile:</strong> {{ user.mobile }}</p>
+                <p><strong>Member Since:</strong> {{ user.created_at.strftime('%B %Y') }}</p>
+            </div>
+        </div>
+
+        <div class="dashboard-card">
+            <h3><i class="fas fa-shield-alt"></i> Security</h3>
+            <div class="security-info">
+                <p><i class="fas fa-check-circle" style="color: var(--success);"></i> Account Secured</p>
+                <p><i class="fas fa-lock" style="color: var(--success);"></i> PIN Protected</p>
+                <p><i class="fas fa-mobile-alt" style="color: var(--success);"></i> Mobile Verified</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.quick-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 1rem;
+    flex-wrap: wrap;
+}
+
+.quick-actions .btn {
+    flex: 1;
+    min-width: 100px;
+    text-align: center;
+    padding: 0.75rem;
+    font-size: 0.9rem;
+}
+
+.account-info p, .security-info p {
+    margin: 0.5rem 0;
+    padding: 0.25rem 0;
+}
+
+.security-info i {
+    margin-right: 0.5rem;
+}
+
+.balance-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.balance-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: rgba(255,255,255,0.1);
+    transform: rotate(45deg);
+    transition: all 0.3s ease;
+}
+
+.balance-card:hover::before {
+    right: -30%;
+}
+
+.scan-pay-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    color: white !important;
+    position: relative;
+    overflow: hidden;
+}
+
+.scan-pay-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+    transition: left 0.5s;
+}
+
+.scan-pay-btn:hover::before {
+    left: 100%;
+}
+
+.scan-pay-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+}
+
+@media (max-width: 768px) {
+    .quick-actions {
+        flex-direction: column;
+    }
+    
+    .quick-actions .btn {
+        margin-bottom: 0.5rem;
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Add hover effects to balance cards
+    const balanceCards = document.querySelectorAll('.balance-card');
+    balanceCards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-5px) scale(1.02)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0) scale(1)';
+        });
+    });
+
+    // Add click animation to nav buttons
+    const navButtons = document.querySelectorAll('.nav-btn');
+    navButtons.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            // Create ripple effect
+            const ripple = document.createElement('span');
+            const rect = this.getBoundingClientRect();
+            const size = Math.max(rect.width, rect.height);
+            const x = e.clientX - rect.left - size / 2;
+            const y = e.clientY - rect.top - size / 2;
+            
+            ripple.style.width = ripple.style.height = size + 'px';
+            ripple.style.left = x + 'px';
+            ripple.style.top = y + 'px';
+            ripple.style.position = 'absolute';
+            ripple.style.borderRadius = '50%';
+            ripple.style.backgroundColor = 'rgba(255,255,255,0.3)';
+            ripple.style.transform = 'scale(0)';
+            ripple.style.animation = 'ripple 0.6s linear';
+            
+            this.style.position = 'relative';
+            this.style.overflow = 'hidden';
+            this.appendChild(ripple);
+            
+            setTimeout(() => {
+                ripple.remove();
+            }, 600);
+        });
+    });
+});
+
+// Add CSS animation for ripple effect
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes ripple {
+        to {
+            transform: scale(2);
+            opacity: 0;
+        }
+    }
+`;
+document.head.appendChild(style);
+</script>
+{% endblock %}

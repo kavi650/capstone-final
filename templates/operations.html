@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+
+{% block title %}Operations - E-Bank{% endblock %}
+
+{% block content %}
+<div class="fade-in">
+    <h1 class="page-title">
+        <i class="fas fa-exchange-alt"></i> Banking Operations
+    </h1>
+
+    <a href="{{ url_for('customer_dashboard') }}" class="btn btn-secondary mb-2">
+        <i class="fas fa-arrow-left"></i> Back to Dashboard
+    </a>
+
+    {% if message %}
+    <div class="{% if 'Successfully' in message %}success-message{% else %}error-message{% endif %}">
+        {{ message }}
+    </div>
+    {% endif %}
+
+    <div class="balance-section">
+        <div class="balance-card">
+            <h3><i class="fas fa-university"></i> Account Balance</h3>
+            <div class="amount">${{ "%.2f"|format(user.account_balance) }}</div>
+        </div>
+        <div class="balance-card">
+            <h3><i class="fas fa-wallet"></i> Wallet Balance</h3>
+            <div class="amount">${{ "%.2f"|format(user.wallet_balance) }}</div>
+        </div>
+    </div>
+
+    <div class="operation-form">
+        <div class="operation-tabs">
+            <button class="tab-btn active" data-tab="deposit">
+                <i class="fas fa-plus"></i> Deposit
+            </button>
+            <button class="tab-btn" data-tab="withdraw">
+                <i class="fas fa-minus"></i> Withdraw to Wallet
+            </button>
+            <button class="tab-btn" data-tab="transfer">
+                <i class="fas fa-paper-plane"></i> Transfer
+            </button>
+        </div>
+
+        <!-- Deposit Tab -->
+        <div class="tab-content active" id="deposit">
+            <form method="POST">
+                <input type="hidden" name="operation" value="deposit">
+                <div class="form-group">
+                    <label for="deposit-amount">
+                        <i class="fas fa-dollar-sign"></i> Amount to Deposit
+                    </label>
+                    <input type="number" id="deposit-amount" name="amount" class="form-control" 
+                           min="0.01" step="0.01" placeholder="Enter amount" required>
+                </div>
+                <div class="form-group">
+                    <label for="deposit-pin">
+                        <i class="fas fa-lock"></i> Enter PIN
+                    </label>
+                    <input type="password" id="deposit-pin" name="pin" class="form-control" 
+                           pattern="[0-9]{4}" maxlength="4" placeholder="Enter 4-digit PIN" required>
+                </div>
+                <button type="submit" class="btn btn-success" style="width: 100%;">
+                    <i class="fas fa-plus-circle"></i> Deposit Money
+                </button>
+            </form>
+        </div>
+
+        <!-- Withdraw Tab -->
+        <div class="tab-content" id="withdraw">
+            <form method="POST">
+                <input type="hidden" name="operation" value="withdraw">
+                <div class="form-group">
+                    <label for="withdraw-amount">
+                        <i class="fas fa-dollar-sign"></i> Amount to Withdraw
+                    </label>
+                    <input type="number" id="withdraw-amount" name="amount" class="form-control" 
+                           min="0.01" step="0.01" placeholder="Enter amount" required>
+                    <small class="form-text">Money will be added to your wallet for QR payments</small>
+                </div>
+                <div class="form-group">
+                    <label for="withdraw-pin">
+                        <i class="fas fa-lock"></i> Enter PIN
+                    </label>
+                    <input type="password" id="withdraw-pin" name="pin" class="form-control" 
+                           pattern="[0-9]{4}" maxlength="4" placeholder="Enter 4-digit PIN" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%; background: #ffc107;">
+                    <i class="fas fa-arrow-up"></i> Withdraw to Wallet
+                </button>
+            </form>
+        </div>
+
+        <!-- Transfer Tab -->
+        <div class="tab-content" id="transfer">
+            <form method="POST">
+                <input type="hidden" name="operation" value="transfer">
+                <div class="form-group">
+                    <label for="transfer-account">
+                        <i class="fas fa-user"></i> Recipient Account Number
+                    </label>
+                    <input type="text" id="transfer-account" name="to_account" class="form-control" 
+                           pattern="[0-9]{8}" placeholder="Enter 8-digit account number" required>
+                </div>
+                <div class="form-group">
+                    <label for="transfer-amount">
+                        <i class="fas fa-dollar-sign"></i> Amount to Transfer
+                    </label>
+                    <input type="number" id="transfer-amount" name="amount" class="form-control" 
+                           min="0.01" step="0.01" placeholder="Enter amount" required>
+                </div>
+                <div class="form-group">
+                    <label for="transfer-pin">
+                        <i class="fas fa-lock"></i> Enter PIN
+                    </label>
+                    <input type="password" id="transfer-pin" name="pin" class="form-control" 
+                           pattern="[0-9]{4}" maxlength="4" placeholder="Enter 4-digit PIN" required>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">
+                    <i class="fas fa-paper-plane"></i> Send Transfer
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+.form-text {
+    color: #666;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+</style>
+
+<script>
+// Tab functionality
+document.addEventListener('DOMContentLoaded', function() {
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    const tabContents = document.querySelectorAll('.tab-content');
+    
+    tabButtons.forEach(button => {
+        button.addEventListener('click', function() {
+            const targetTab = this.getAttribute('data-tab');
+            
+            // Remove active classes
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+            tabContents.forEach(content => content.classList.remove('active'));
+            
+            // Add active classes
+            this.classList.add('active');
+            document.getElementById(targetTab).classList.add('active');
+        });
+    });
+
+    // Validate account number input
+    document.getElementById('transfer-account').addEventListener('input', function() {
+        this.value = this.value.replace(/[^0-9]/g, '');
+    });
+});
+</script>
+{% endblock %}

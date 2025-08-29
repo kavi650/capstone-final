@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Profile - E-Bank{% endblock %}
+
+{% block content %}
+<div class="fade-in">
+    <h1 class="page-title">
+        <i class="fas fa-user-circle"></i> Your Profile
+    </h1>
+
+    <a href="{{ url_for('customer_dashboard') }}" class="btn btn-secondary mb-2">
+        <i class="fas fa-arrow-left"></i> Back to Dashboard
+    </a>
+
+    <div class="profile-card">
+        <h3><i class="fas fa-id-card"></i> Account Information</h3>
+        
+        <div class="profile-item">
+            <span class="profile-label">Name:</span>
+            <span class="profile-value">{{ user.name }}</span>
+        </div>
+        
+        <div class="profile-item">
+            <span class="profile-label">Account Number:</span>
+            <span class="profile-value">{{ user.account_number }}</span>
+        </div>
+        
+        <div class="profile-item">
+            <span class="profile-label">Mobile Number:</span>
+            <span class="profile-value">{{ user.mobile }}</span>
+        </div>
+        
+        <div class="profile-item">
+            <span class="profile-label">Address:</span>
+            <span class="profile-value">{{ user.address }}</span>
+        </div>
+        
+        <div class="profile-item">
+            <span class="profile-label">Date of Birth:</span>
+            <span class="profile-value">{{ user.date_of_birth.strftime('%B %d, %Y') }}</span>
+        </div>
+        
+        <div class="profile-item">
+            <span class="profile-label">Aadhar Number:</span>
+            <span class="profile-value">{{ user.aadhar }}</span>
+        </div>
+        
+        <div class="profile-item">
+            <span class="profile-label">Account Balance:</span>
+            <span class="profile-value" style="color: var(--success); font-weight: bold;">
+                ${{ "%.2f"|format(user.account_balance) }}
+            </span>
+        </div>
+        
+        <div class="profile-item">
+            <span class="profile-label">Wallet Balance:</span>
+            <span class="profile-value" style="color: var(--primary-light); font-weight: bold;">
+                ${{ "%.2f"|format(user.wallet_balance) }}
+            </span>
+        </div>
+        
+        <div class="profile-item">
+            <span class="profile-label">Member Since:</span>
+            <span class="profile-value">{{ user.created_at.strftime('%B %Y') }}</span>
+        </div>
+    </div>
+
+    <div class="dashboard-card" style="margin-top: 2rem;">
+        <h3><i class="fas fa-shield-alt"></i> Account Security</h3>
+        <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <i class="fas fa-check-circle" style="color: var(--success); font-size: 1.2rem;"></i>
+                <span>Account Verified</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <i class="fas fa-lock" style="color: var(--success); font-size: 1.2rem;"></i>
+                <span>PIN Protected</span>
+            </div>
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+                <i class="fas fa-mobile-alt" style="color: var(--success); font-size: 1.2rem;"></i>
+                <span>Mobile Verified</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}E-Bank - Modern Banking Solution{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="main-container">
+        {% block header %}
+        {% if session.admin_logged_in or session.user_account %}
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-university"></i>
+                <span>E-Bank</span>
+            </div>
+            {% if session.user_name %}
+            <div class="user-info">
+                Welcome, {{ session.user_name }}
+            </div>
+            {% endif %}
+            <a href="{{ url_for('logout') }}" class="logout-btn">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </a>
+        </header>
+        {% endif %}
+        {% endblock %}
+
+        <main class="container">
+            {% block content %}{% endblock %}
+        </main>
+
+        {% block footer %}
+        {% if session.admin_logged_in or session.user_account %}
+        <footer class="footer">
+            {% if session.user_account %}
+            <a href="{{ url_for('scan_and_pay') }}" class="qr-scanner">
+                <i class="fas fa-qrcode"></i>
+                <span>Scan & Pay</span>
+            </a>
+            {% endif %}
+            <p>&copy; 2025 E-Bank®. All Rights Reserved</p>
+        </footer>
+        {% endif %}
+        {% endblock %}
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

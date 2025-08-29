@@ -1,0 +1,301 @@
+{% extends "base.html" %}
+
+{% block title %}Budgeting Tool - E-Bank{% endblock %}
+
+{% block content %}
+<div class="fade-in">
+    <!-- Welcome Message -->
+    <div class="welcome-message">
+        <h2><i class="fas fa-chart-pie"></i> Welcome to Budgeting Tool, {{ user.name }}!</h2>
+        <p>Track your spending and get personalized financial insights</p>
+    </div>
+
+    <a href="{{ url_for('customer_dashboard') }}" class="btn btn-secondary mb-2">
+        <i class="fas fa-arrow-left"></i> Back to Dashboard
+    </a>
+
+    <!-- Balance Overview -->
+    <div class="balance-section">
+        <div class="balance-card">
+            <h3><i class="fas fa-university"></i> Account Balance</h3>
+            <div class="amount">${{ "%.2f"|format(user.account_balance) }}</div>
+        </div>
+        <div class="balance-card">
+            <h3><i class="fas fa-wallet"></i> Wallet Balance</h3>
+            <div class="amount">${{ "%.2f"|format(user.wallet_balance) }}</div>
+        </div>
+    </div>
+
+    <!-- Budget Chart -->
+    <div class="budget-chart">
+        <h3><i class="fas fa-chart-bar"></i> Financial Overview (Last 30 Days)</h3>
+        <div class="chart-wrapper">
+            <canvas id="budgetChart" width="800" height="400"></canvas>
+        </div>
+    </div>
+
+    <!-- Financial Suggestions -->
+    <div class="suggestions">
+        <h3><i class="fas fa-lightbulb"></i> Financial Suggestions</h3>
+        {% if suggestions %}
+        <ul class="suggestion-list">
+            {% for suggestion in suggestions %}
+            <li class="suggestion-item">
+                <i class="fas fa-arrow-right"></i> {{ suggestion }}
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+        <div class="no-suggestions">
+            <i class="fas fa-thumbs-up" style="color: var(--success); font-size: 2rem; margin-bottom: 1rem;"></i>
+            <p>Great job! Your finances look healthy. Keep up the good work!</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="stats-grid">
+        <div class="stat-card">
+            <h4><i class="fas fa-arrow-down" style="color: #28a745;"></i> Deposits</h4>
+            <div class="stat-value" style="color: #28a745;">
+                ${{ "%.2f"|format(chart_data.deposits) }}
+            </div>
+        </div>
+        <div class="stat-card">
+            <h4><i class="fas fa-arrow-up" style="color: #dc3545;"></i> Withdrawals</h4>
+            <div class="stat-value" style="color: #dc3545;">
+                ${{ "%.2f"|format(chart_data.withdrawals) }}
+            </div>
+        </div>
+        <div class="stat-card">
+            <h4><i class="fas fa-exchange-alt" style="color: #ffc107;"></i> Transfers</h4>
+            <div class="stat-value" style="color: #ffc107;">
+                ${{ "%.2f"|format(chart_data.transfers) }}
+            </div>
+        </div>
+        <div class="stat-card">
+            <h4><i class="fas fa-piggy-bank" style="color: var(--primary-light);"></i> Current Balance</h4>
+            <div class="stat-value" style="color: var(--primary-light);">
+                ${{ "%.2f"|format(chart_data.account_balance) }}
+            </div>
+        </div>
+    </div>
+
+    <!-- Budget Tips -->
+    <div class="dashboard-card">
+        <h3><i class="fas fa-graduation-cap"></i> Financial Tips</h3>
+        <div class="tips-grid">
+            <div class="tip-item">
+                <i class="fas fa-piggy-bank" style="color: var(--success);"></i>
+                <div>
+                    <h4>Save Regularly</h4>
+                    <p>Try to save at least 20% of your deposits</p>
+                </div>
+            </div>
+            <div class="tip-item">
+                <i class="fas fa-chart-line" style="color: var(--primary-light);"></i>
+                <div>
+                    <h4>Track Expenses</h4>
+                    <p>Monitor your spending patterns regularly</p>
+                </div>
+            </div>
+            <div class="tip-item">
+                <i class="fas fa-shield-alt" style="color: var(--warning);"></i>
+                <div>
+                    <h4>Emergency Fund</h4>
+                    <p>Keep 3-6 months of expenses in your account</p>
+                </div>
+            </div>
+            <div class="tip-item">
+                <i class="fas fa-target" style="color: var(--danger);"></i>
+                <div>
+                    <h4>Set Goals</h4>
+                    <p>Define financial goals and work towards them</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.chart-wrapper {
+    margin: 2rem 0;
+    height: 400px;
+    position: relative;
+}
+
+.suggestion-list {
+    list-style: none;
+    padding: 0;
+}
+
+.suggestion-item {
+    padding: 1rem;
+    margin: 0.5rem 0;
+    background: rgba(0,173,219,0.1);
+    border-radius: 10px;
+    border-left: 4px solid var(--primary-light);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.no-suggestions {
+    text-align: center;
+    padding: 2rem;
+}
+
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.tip-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem;
+    background: var(--gray);
+    border-radius: 10px;
+    transition: transform 0.2s ease;
+}
+
+.tip-item:hover {
+    transform: translateY(-2px);
+}
+
+.tip-item i {
+    font-size: 1.5rem;
+    margin-top: 0.25rem;
+}
+
+.tip-item h4 {
+    margin: 0 0 0.5rem 0;
+    color: var(--primary-dark);
+}
+
+.tip-item p {
+    margin: 0;
+    color: #666;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    .tips-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .chart-wrapper {
+        height: 300px;
+    }
+}
+</style>
+
+<script>
+let budgetChart = null;
+
+document.addEventListener('DOMContentLoaded', function() {
+    createBudgetChart();
+});
+
+function createBudgetChart() {
+    const ctx = document.getElementById('budgetChart').getContext('2d');
+    
+    const chartData = {{ chart_data|tojson }};
+    
+    budgetChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: ['Deposits', 'Withdrawals', 'Transfers', 'Account Balance'],
+            datasets: [{
+                label: 'Amount ($)',
+                data: [
+                    chartData.deposits,
+                    chartData.withdrawals,
+                    chartData.transfers,
+                    chartData.account_balance
+                ],
+                backgroundColor: [
+                    '#28a745',  // Green for deposits
+                    '#dc3545',  // Red for withdrawals
+                    '#ffc107',  // Orange for transfers
+                    '#00addb'   // Light blue for account balance
+                ],
+                borderColor: [
+                    '#28a745',
+                    '#dc3545',
+                    '#ffc107',
+                    '#00addb'
+                ],
+                borderWidth: 2,
+                borderRadius: 8,
+                borderSkipped: false,
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                title: {
+                    display: true,
+                    text: 'Your Financial Overview',
+                    font: {
+                        size: 16,
+                        weight: 'bold'
+                    }
+                },
+                legend: {
+                    display: false
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        callback: function(value) {
+                            return '$' + value.toLocaleString();
+                        }
+                    },
+                    grid: {
+                        color: 'rgba(0,0,0,0.1)'
+                    }
+                },
+                x: {
+                    grid: {
+                        display: false
+                    }
+                }
+            },
+            elements: {
+                bar: {
+                    borderWidth: 2,
+                    borderRadius: 8,
+                }
+            },
+            animation: {
+                duration: 1000,
+                easing: 'easeOutBounce'
+            }
+        }
+    });
+}
+
+// Add hover effects to stat cards
+document.addEventListener('DOMContentLoaded', function() {
+    const statCards = document.querySelectorAll('.stat-card');
+    statCards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-5px) scale(1.02)';
+            this.style.boxShadow = '0 8px 25px rgba(0,0,0,0.15)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0) scale(1)';
+            this.style.boxShadow = '0 4px 15px rgba(0,0,0,0.1)';
+        });
+    });
+});
+</script>
+{% endblock %}

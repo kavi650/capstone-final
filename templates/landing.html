@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Bank - Welcome</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="landing-container">
+        <div>
+            <div class="welcome-section fade-in">
+                <h1><i class="fas fa-university"></i> E-Bank</h1>
+                <p>Your Modern Banking Solution</p>
+                <p>Secure • Fast • Reliable</p>
+            </div>
+
+            <div class="login-section slide-up">
+                <!-- Admin Login Card -->
+                <div class="login-card">
+                    <h3><i class="fas fa-user-shield"></i> Admin Login</h3>
+                    {% if admin_error %}
+                    <div class="error-message">{{ admin_error }}</div>
+                    {% endif %}
+                    <form method="POST" action="{{ url_for('admin_login') }}">
+                        <div class="form-group">
+                            <label for="admin-username">Username</label>
+                            <input type="text" id="admin-username" name="username" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="admin-password">Password</label>
+                            <input type="password" id="admin-password" name="password" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%;">
+                            <i class="fas fa-sign-in-alt"></i> Login as Admin
+                        </button>
+                    </form>
+                </div>
+
+                <!-- User Login Card -->
+                <div class="login-card">
+                    <h3><i class="fas fa-user"></i> Customer Login</h3>
+                    {% if user_error %}
+                    <div class="error-message">{{ user_error }}</div>
+                    {% endif %}
+                    <form method="POST" action="{{ url_for('user_login') }}">
+                        <div class="form-group">
+                            <label for="user-mobile">Mobile Number</label>
+                            <input type="tel" id="user-mobile" name="mobile" class="form-control" 
+                                   pattern="[0-9]{10}" placeholder="Enter 10-digit mobile number" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="user-pin">4-Digit PIN</label>
+                            <input type="password" id="user-pin" name="pin" class="form-control" 
+                                   pattern="[0-9]{4}" maxlength="4" placeholder="Enter 4-digit PIN" required>
+                        </div>
+                        <button type="submit" class="btn" style="width: 100%;">
+                            <i class="fas fa-sign-in-alt"></i> Login to Account
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add simple animations
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.login-card');
+            cards.forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.2}s`;
+            });
+        });
+
+        // PIN input validation
+        document.getElementById('user-pin').addEventListener('input', function(e) {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+
+        // Mobile number validation
+        document.getElementById('user-mobile').addEventListener('input', function(e) {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+    </script>
+</body>
+</html>
